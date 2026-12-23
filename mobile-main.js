@@ -70,14 +70,14 @@
 
     function attachFilterDebounce() {
         // Checkbox trigger debounce
-        document.querySelectorAll('#section-filter input[type="checkbox"]').forEach((cb) => {
+        document.querySelectorAll('#screen-filter input[type="checkbox"]').forEach((cb) => {
             // Remove old listener trước để tránh duplicate khi re-init
             cb.removeEventListener('change', debouncedApplyFilters);
             cb.addEventListener('change', debouncedApplyFilters);
         });
 
         // Chips trigger debounce sau khi toggle hoàn tất
-        document.querySelectorAll('#section-filter .m-chip, #section-filter .m-pair-chip').forEach((chip) => {
+        document.querySelectorAll('#screen-filter .m-chip, #screen-filter .m-pair-chip').forEach((chip) => {
             chip.removeEventListener('click', onChipDebounce);
             chip.addEventListener('click', onChipDebounce);
         });
@@ -94,7 +94,9 @@
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                 e.preventDefault();
                 if (typeof applyAllFilters === 'function' && MOBILE_STATE.inputData) {
+                    window._userTriggeredApply = true;   // [SỬA] thiếu cờ này nên Ctrl+Enter chỉ báo "đã áp dụng" mà không lọc gì
                     applyAllFilters();
+                    setTimeout(() => { window._userTriggeredApply = false; }, 500);
                     showToast('⚡ Đã áp dụng bộ lọc (Ctrl+Enter)');
                 }
             }
@@ -320,7 +322,7 @@
                 if (firstInput) firstInput.focus();
             }, 400);
 
-            console.log('✅ Xem Ngày Cao Cấp Mobile - Sẵn sàng!');
+            console.log('✅ Trạch Nhật Đại Quái - TIEN.TQN v3.7.2 - Sẵn sàng!');
             console.log('   🍒 Phiên bản Cherry Mobile');
             console.log('   📱 Tối ưu cho điện thoại');
             console.log('   👤 By TIEN.TQN');
@@ -342,33 +344,32 @@
 
     // ---------- EXPORT GLOBAL HELPERS ----------
     window.MOBILE_STATE = MOBILE_STATE;
-    window.toggleSection = toggleSection;
-    window.toggleAccordion = toggleAccordion;
-    window.setRange = setRange;
-    window.setOptLevel = setOptLevel;
-    window.handleViewResult = handleViewResult;
-    window.toggleChip = toggleChip;
-    window.togglePairChip = togglePairChip;
-    window.updateFilterBadge = updateFilterBadge;
-    window.applyAllFilters = applyAllFilters;
-    window.clearAllFilters = clearAllFilters;
-    window.toggleDayExpand = toggleDayExpand;
-    window.toggleDaySelect = toggleDaySelect;
-    window.toggleHourSelect = toggleHourSelect;
-    window.loadMoreResults = loadMoreResults;
-    window.showDetailModal = showDetailModal;
-    window.closeDetailModal = closeDetailModal;
-    window.showSelectedList = showSelectedList;
-    window.hideSelectedList = hideSelectedList;
-    window.deselectDay = deselectDay;
-    window.printSelected = printSelected;
-    window.updateSelectedCount = updateSelectedCount;
-    window.showToast = showToast;
-    window.renderInputCards = renderInputCards;
-    window.getFilterState = getFilterState;
-    window.countActiveFilters = countActiveFilters;
-    window.renderResults = renderResults;
-    window.renderDayCard = renderDayCard;
-    window.updateDayCardUI = updateDayCardUI;
+    if (typeof toggleAccordion === 'function') window.toggleAccordion = toggleAccordion;
+    if (typeof setRange === 'function') window.setRange = setRange;
+    if (typeof setOptLevel === 'function') window.setOptLevel = setOptLevel;
+    if (typeof handleViewResult === 'function') window.handleViewResult = handleViewResult;
+    if (typeof toggleChip === 'function') window.toggleChip = toggleChip;
+    if (typeof togglePairChip === 'function') window.togglePairChip = togglePairChip;
+    if (typeof updateFilterBadge === 'function') window.updateFilterBadge = updateFilterBadge;
+    if (typeof applyAllFilters === 'function') window.applyAllFilters = applyAllFilters;
+    if (typeof clearAllFilters === 'function') window.clearAllFilters = clearAllFilters;
+    if (typeof toggleDayExpand === 'function') window.toggleDayExpand = toggleDayExpand;
+    if (typeof toggleDaySelect === 'function') window.toggleDaySelect = toggleDaySelect;
+    if (typeof toggleHourSelect === 'function') window.toggleHourSelect = toggleHourSelect;
+    if (typeof loadMoreResults === 'function') window.loadMoreResults = loadMoreResults;
+    if (typeof showDetailModal === 'function') window.showDetailModal = showDetailModal;
+    if (typeof closeDetailModal === 'function') window.closeDetailModal = closeDetailModal;
+    if (typeof showSelectedList === 'function') window.showSelectedList = showSelectedList;
+    if (typeof hideSelectedList === 'function') window.hideSelectedList = hideSelectedList;
+    if (typeof deselectDay === 'function') window.deselectDay = deselectDay;
+    if (typeof printSelected === 'function') window.printSelected = printSelected;
+    if (typeof updateSelectedCount === 'function') window.updateSelectedCount = updateSelectedCount;
+    if (typeof showToast === 'function') window.showToast = showToast;
+    if (typeof renderInputCards === 'function') window.renderInputCards = renderInputCards;
+    if (typeof getFilterState === 'function') window.getFilterState = getFilterState;
+    if (typeof countActiveFilters === 'function') window.countActiveFilters = countActiveFilters;
+    if (typeof renderResults === 'function') window.renderResults = renderResults;
+    if (typeof renderDayCard === 'function') window.renderDayCard = renderDayCard;
+    if (typeof updateDayCardUI === 'function') window.updateDayCardUI = updateDayCardUI;
 
 })();

@@ -42,7 +42,7 @@ function getMonthlyStartStar(year) {
 
 // ---------- TỔNG HỢP THẦN SÁT NĂM ----------
 function calculateAllYearlySats(year) {
-    if (isNaN(year) || year < 1900) return null;
+    if (isNaN(year) || year < 1899) return null;   // [v3.7.1] cho 1899: ngày trước Lập xuân của năm xem 1900 thuộc năm Tiết 1899
     const yearChi = chiNames[(year - 4 + 12) % 12];
     const annualCentralStar = getAnnualCentralStar(year);
     const annualPositions = getStarPositions(annualCentralStar);
@@ -73,23 +73,10 @@ function calculateAllYearlySats(year) {
 
 // ---------- CHI TIẾT TAM SÁT ----------
 function getDetailedTamSatInfo(yearChi) {
-    const tamHopGroup = Object.keys(TAM_SAT_YEAR_BASED_MAP).find(
-        key => TAM_SAT_YEAR_BASED_MAP[key].includes(yearChi) || key === yearChi
-    );
-    if (!tamHopGroup) return 'N/A';
-
-    let kiepSat, taiSat, tueSat;
-    if (['Dần', 'Ngọ', 'Tuất'].includes(tamHopGroup)) {
-        [kiepSat, taiSat, tueSat] = ['Hợi', 'Tý', 'Sửu'];
-    } else if (['Thân', 'Tý', 'Thìn'].includes(tamHopGroup)) {
-        [kiepSat, taiSat, tueSat] = ['Tị', 'Ngọ', 'Mùi'];
-    } else if (['Tị', 'Dậu', 'Sửu'].includes(tamHopGroup)) {
-        [kiepSat, taiSat, tueSat] = ['Dần', 'Mão', 'Thìn'];
-    } else if (['Hợi', 'Mão', 'Mùi'].includes(tamHopGroup)) {
-        [kiepSat, taiSat, tueSat] = ['Thân', 'Dậu', 'Tuất'];
-    } else {
-        return 'N/A';
-    }
+    // [SỬA] Tra thẳng theo Chi của năm (bản cũ dùng .find() nên chỉ đúng 6/12 Chi).
+    const satList = TAM_SAT_YEAR_BASED_MAP[yearChi];
+    if (!satList) return 'N/A';
+    const [kiepSat, taiSat, tueSat] = satList;
 
     const formatSat = (label, chi) => `${label}: ${CHI_TO_SONG_SON_MAP[chi] || ''}`;
     return `${formatSat('Kiếp Sát', kiepSat)}, ${formatSat('Tai Sát', taiSat)}, ${formatSat('Tuế Sát', tueSat)}`;
@@ -97,18 +84,9 @@ function getDetailedTamSatInfo(yearChi) {
 
 // ---------- DANH SÁCH SƠN TAM SÁT ----------
 function getTamSatSonsForYear(yearChi) {
-    const tamHopGroup = Object.keys(TAM_SAT_YEAR_BASED_MAP).find(
-        key => TAM_SAT_YEAR_BASED_MAP[key].includes(yearChi) || key === yearChi
-    );
-    if (!tamHopGroup) return [];
-
-    let satChis = [];
-    if (['Dần', 'Ngọ', 'Tuất'].includes(tamHopGroup))      satChis = ['Hợi', 'Tý', 'Sửu'];
-    else if (['Thân', 'Tý', 'Thìn'].includes(tamHopGroup))  satChis = ['Tị', 'Ngọ', 'Mùi'];
-    else if (['Tị', 'Dậu', 'Sửu'].includes(tamHopGroup))    satChis = ['Dần', 'Mão', 'Thìn'];
-    else if (['Hợi', 'Mão', 'Mùi'].includes(tamHopGroup))   satChis = ['Thân', 'Dậu', 'Tuất'];
-    else return [];
-
+    // [SỬA] Tra thẳng theo Chi của năm.
+    const satChis = TAM_SAT_YEAR_BASED_MAP[yearChi];
+    if (!satChis) return [];
     const allSons = new Set();
     satChis.forEach(chi => {
         const songSonStr = CHI_TO_SONG_SON_MAP[chi];

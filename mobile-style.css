@@ -57,14 +57,15 @@ body {
 }
 input, button, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
 input { background: var(--cherry-surface); border: 1px solid var(--cherry-border); color: var(--text-primary); padding: 10px 14px; border-radius: var(--radius-sm); width: 100%; font-size: 0.95rem; transition: border var(--transition), box-shadow var(--transition); -webkit-appearance: none; }
-input:focus { outline: none; border-color: var(--cherry-rose); box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.2); }
+select { background: var(--cherry-surface); border: 1px solid var(--cherry-border); color: var(--text-primary); padding: 10px 14px; border-radius: var(--radius-sm); width: 100%; font-size: 0.95rem; }
+input:focus, select:focus { outline: none; border-color: var(--cherry-rose); box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.2); }
 input::placeholder { color: var(--text-muted); }
 
-/* ---------- Header ---------- */
-.m-header { background: linear-gradient(180deg, var(--cherry-dark) 0%, var(--cherry-bg) 100%); padding: 20px 16px 14px; text-align: center; border-bottom: 2px solid var(--cherry-rose); position: sticky; top: 0; z-index: 50; }
-.m-header-top { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.m-title { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
-.m-slogan { font-size: 0.85rem; color: var(--cherry-rose); font-weight: 600; letter-spacing: 2px; }
+/* ---------- Header (thu gọn để nhường chỗ hiển thị nội dung) ---------- */
+.m-header { background: linear-gradient(180deg, var(--cherry-dark) 0%, var(--cherry-bg) 100%); padding: 8px 16px; text-align: center; border-bottom: 2px solid var(--cherry-rose); position: sticky; top: 0; z-index: 50; }
+.m-header-top { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; line-height: 1.1; }
+.m-title { font-size: 1rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.25; margin: 0; }
+.m-slogan { font-size: 0.68rem; color: var(--cherry-rose); font-weight: 600; letter-spacing: 1px; line-height: 1.2; margin: 1px 0 0; }
 
 /* ---------- Main & Screens ---------- */
 .m-main { padding: 12px; }
@@ -81,7 +82,21 @@ input::placeholder { color: var(--text-muted); }
 .m-nav-btn.active { color: var(--gold); }
 .m-nav-btn.active .m-nav-icon { transform: translateY(-2px) scale(1.1); }
 .m-nav-btn.disabled { opacity: 0.35; pointer-events: none; filter: grayscale(100%); }
-.m-nav-btn .m-badge { position: absolute; top: 4px; right: calc(50% - 24px); min-width: 18px; height: 18px; font-size: 9px; border-radius: 9px; border: 2px solid rgba(26, 12, 16, 0.95); background: var(--cherry-rose); color: white; display: inline-flex; align-items: center; justify-content: center; }
+.m-nav-btn .m-badge { position: absolute; top: 4px; right: calc(50% - 24px); min-width: 18px; height: 18px; font-size: 9px; border-radius: 9px; border: 2px solid rgba(26, 12, 16, 0.95); background: linear-gradient(135deg, var(--cherry-light), var(--cherry-rose)); color: white; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 0 8px rgba(194, 24, 91, 0.6); animation: badgePop 0.3s ease; }
+
+/* ---------- Badge số lượng tiêu chí (Bộ Lọc) ---------- */
+/* [MỚI] Trước đây .m-badge / .m-badge--sm dùng cho badge-layer1/2/3 (Bộ Lọc) không có style
+   nào cả ngoài .m-nav-btn .m-badge (chỉ áp dụng cho badge ở thanh điều hướng dưới) → số hiển thị
+   bị "vô hình". Bổ sung style riêng, nổi bật, dạng viên nhộng ánh vàng để dễ thấy ngay trong tiêu đề. */
+.m-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; line-height: 1; color: var(--cherry-dark); background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 2px 10px rgba(212, 175, 55, 0.5), inset 0 0 0 1px rgba(255,255,255,0.25); animation: badgePop 0.25s ease; }
+.m-badge--sm { min-width: 20px; height: 20px; font-size: 0.68rem; padding: 0 7px; }
+@keyframes badgePop { from { transform: scale(0.7); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- Chấm trạng thái mục con (Bộ Lọc) ---------- */
+/* [MỚI] Sáng xanh khi mục con đó đang có tiêu chí lọc được áp dụng, tắt (xám mờ) khi chưa lọc gì. */
+.m-filter-title { display: flex; align-items: center; gap: 6px; }
+.m-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15); transition: background var(--transition), box-shadow var(--transition); flex-shrink: 0; }
+.m-dot.on { background: #4ADE80; box-shadow: 0 0 6px 2px rgba(74, 222, 128, 0.75), inset 0 0 0 1px rgba(255,255,255,0.4); }
 
 /* ---------- UI Elements ---------- */
 .m-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -112,6 +127,7 @@ input::placeholder { color: var(--text-muted); }
 .m-info-value { color: var(--text-primary); font-weight: 600; text-align: right; font-size: 0.85rem; }
 
 /* ========== HKDQ VISUAL GUA ========== */
+/* Ở khối "Thông Tin" (Tuổi/Tọa/Năm) quẻ được hiển thị cỡ rộng rãi như thiết kế gốc. */
 .m-gua-container { display: flex; gap: 12px; flex-wrap: wrap; width: 100%; justify-content: flex-start; margin-top: 4px; }
 .m-gua-block { display: inline-flex; flex-direction: column; align-items: center; background: rgba(0, 0, 0, 0.15); border: 1px solid var(--cherry-border); border-radius: var(--radius-sm); padding: 8px 12px; min-width: 80px; }
 .m-gua-symbol-wrapper { position: relative; display: flex; align-items: center; justify-content: center; padding-right: 14px; margin-bottom: 4px; }
@@ -122,16 +138,32 @@ input::placeholder { color: var(--text-muted); }
 .m-gua-van { bottom: 2px; }
 .m-gua-name { font-size: 0.72rem; color: var(--text-primary); font-weight: 700; text-align: center; border-top: 1px dashed rgba(212, 175, 55, 0.3); padding-top: 4px; width: 100%; }
 
+/* [TỐI ƯU] Riêng bên trong bảng các Trụ (row-gua của m-hkdq-table) thu nhỏ lại cho vừa
+   nhiều cột trên màn hình dọc, vẫn giữ đúng cấu trúc khối/ký hiệu như cũ. */
+.row-gua .m-gua-container { gap: 5px; justify-content: center; margin-top: 0; }
+.row-gua .m-gua-block { min-width: 0; padding: 4px 5px; border-radius: 7px; }
+.row-gua .m-gua-symbol-wrapper { padding-right: 11px; margin-bottom: 2px; }
+.row-gua .m-gua-symbol-stack { font-size: clamp(1.15rem, 5.5vw, 1.55rem); }
+.row-gua .m-gua-trigram { height: clamp(0.95rem, 4.5vw, 1.3rem); }
+.row-gua .m-gua-hanh, .row-gua .m-gua-van { font-size: 0.6rem; }
+.row-gua .m-gua-name { font-size: 0.58rem; padding-top: 3px; line-height: 1.2; }
+
 .m-status-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 .m-status-tag--pham { background: var(--danger-bg); color: var(--danger); }
 .m-status-tag--khong-pham { background: var(--success-bg); color: var(--success); }
 
-.m-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
-.m-mini-table { width: 100%; min-width: 400px; border-collapse: collapse; font-size: 0.75rem; margin-top: 8px; border-radius: var(--radius-sm); overflow: hidden; }
-.m-mini-table th, .m-mini-table td { padding: 6px 4px; text-align: center; border: 1px solid var(--cherry-border); }
-.m-mini-table th { background: var(--cherry-dark); color: var(--gold); font-size: 0.7rem; }
+/* [TỐI ƯU] Bảng "Ngũ Hoàng & Nhị Hắc theo Tháng" (13 cột: nhãn + 12 tháng) — cấu trúc giữ nguyên,
+   chỉ thu gọn/scale cho vừa màn hình dọc, đồng bộ phong cách với bảng chi tiết ngày. */
+.m-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0; border: 1px solid var(--cherry-border); border-radius: 10px; background: var(--cherry-surface); }
+.m-mini-table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.75rem; margin-top: 0; }
+.m-mini-table th, .m-mini-table td { padding: 5px 4px; text-align: center; border-right: 1px solid var(--cherry-border); border-bottom: 1px solid var(--cherry-border); min-width: clamp(40px, 11vw, 56px); }
+.m-mini-table th { background: var(--cherry-dark); color: var(--gold); font-size: clamp(0.6rem, 2.6vw, 0.7rem); font-weight: 700; }
+.m-mini-table td { font-size: clamp(0.6rem, 2.4vw, 0.72rem); }
+.m-mini-table td small { font-size: clamp(0.5rem, 2vw, 0.6rem); opacity: 0.85; }
 .m-mini-table .highlight-5 { background: rgba(255, 193, 7, 0.2); color: var(--warning); font-weight: 700; }
 .m-mini-table .highlight-2 { background: rgba(211, 211, 211, 0.1); }
+.m-mini-table th:first-child, .m-mini-table td:first-child { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--cherry-rose); box-shadow: 2px 0 6px rgba(0,0,0,0.4); background: var(--cherry-surface); }
+.m-mini-table th:first-child { background: var(--cherry-dark); z-index: 3; }
 
 /* ---------- Accordion & Filters ---------- */
 .m-accordion { background: var(--cherry-surface2); border-radius: var(--radius); margin-bottom: 12px; border: 1px solid var(--cherry-border); overflow: hidden; }
@@ -147,14 +179,16 @@ input::placeholder { color: var(--text-muted); }
 
 .m-tranchon-summary { background: var(--cherry-surface2); border: 1px solid var(--cherry-border); border-radius: var(--radius); margin-bottom: 14px; padding: 14px; overflow: hidden; }
 .m-tranchon-summary-title { font-size: 0.85rem; font-weight: 700; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; padding-left: 10px; border-left: 4px solid var(--cherry-rose); }
-.m-tranchon-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
-.m-tranchon-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.75rem; table-layout: fixed; border-radius: var(--radius-sm); overflow: hidden; }
-.m-tranchon-table th, .m-tranchon-table td { border: 1px solid var(--cherry-border); padding: 8px 6px; text-align: center; vertical-align: middle; word-break: break-word; }
-.m-tranchon-table thead th { background: var(--cherry-dark); color: var(--gold); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
-.m-tranchon-table .col-type { width: 15%; font-weight: 700; text-align: left; padding-left: 10px; }
-.m-tranchon-table .col-year, .m-tranchon-table .col-month, .m-tranchon-table .col-day, .m-tranchon-table .col-hour { width: 21.25%; }
+.m-tranchon-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0; border: 1px solid var(--cherry-border); border-radius: 10px; }
+.m-tranchon-table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; font-size: 0.75rem; table-layout: fixed; }
+.m-tranchon-table th, .m-tranchon-table td { border-right: 1px solid var(--cherry-border); border-bottom: 1px solid var(--cherry-border); padding: 6px 5px; text-align: center; vertical-align: middle; word-break: break-word; }
+.m-tranchon-table thead th { background: var(--cherry-dark); color: var(--gold); font-size: clamp(0.58rem, 2.4vw, 0.68rem); font-weight: 700; text-transform: uppercase; }
+.m-tranchon-table .col-type { width: 17%; font-weight: 700; text-align: left; padding-left: 8px; font-size: clamp(0.6rem, 2.4vw, 0.72rem); }
+.m-tranchon-table .col-year, .m-tranchon-table .col-month, .m-tranchon-table .col-day, .m-tranchon-table .col-hour { width: 20.75%; }
 .m-tranchon-table tbody td { background: rgba(0, 0, 0, 0.15); }
 .m-tranchon-table tbody tr.tc-tranh td { background: rgba(220, 53, 69, 0.06); }
+.m-tranchon-table th.col-type:first-child, .m-tranchon-table td.col-type { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--cherry-rose); box-shadow: 2px 0 6px rgba(0,0,0,0.4); background: var(--cherry-surface2); }
+.m-tranchon-table th.col-type:first-child { background: var(--cherry-dark); z-index: 3; }
 .m-tranchon-table tbody tr.tc-chon td { background: rgba(40, 167, 69, 0.06); }
 .tc-value { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
 .tc-value--tranh { color: var(--danger); }
@@ -195,11 +229,12 @@ input::placeholder { color: var(--text-muted); }
 .m-giadinh-name { font-weight: 700; color: var(--gold); font-size: 0.85rem; min-width: 100px; }
 
 /* ---------- Results Bar ---------- */
-.m-results-bar { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: linear-gradient(90deg, var(--cherry-dark), var(--cherry-surface2)); border-radius: var(--radius); margin-bottom: 14px; border: 1px solid var(--cherry-border); }
-.m-results-stats { display: flex; gap: 16px; flex-wrap: wrap; }
-.m-results-stats span { font-size: 0.85rem; color: var(--cream-dim); font-weight: 600; }
-.m-results-stats span::before { content: '• '; color: var(--gold); }
-.m-results-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+/* [SỬA] Trước đây là 2 dòng (stats + actions). Nay gộp thành 1 dòng duy nhất, cho phép cuộn
+   ngang nếu màn hình quá hẹp, để đỡ chiếm diện tích dọc theo yêu cầu. */
+.m-results-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: linear-gradient(90deg, var(--cherry-dark), var(--cherry-surface2)); border-radius: var(--radius); margin-bottom: 14px; border: 1px solid var(--cherry-border); overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+.m-results-bar span { font-size: 0.78rem; color: var(--cream-dim); font-weight: 700; flex-shrink: 0; }
+.m-results-bar span::before { content: '• '; color: var(--gold); }
+.m-results-bar .m-btn { flex-shrink: 0; padding: 8px 12px; font-size: 0.78rem; }
 .m-results-container { display: flex; flex-direction: column; gap: 12px; }
 .m-empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
 .m-empty-state p { margin-top: 12px; font-size: 0.9rem; line-height: 1.6; }
@@ -223,22 +258,49 @@ input::placeholder { color: var(--text-muted); }
 .m-day-dow { font-size: 0.85rem; color: var(--text-muted); }
 .m-lunar-badge { margin-left: auto; font-size: 0.8rem; background: rgba(212, 175, 55, 0.15); color: var(--gold-light); padding: 4px 12px; border-radius: 20px; font-weight: 700; border: 1px solid rgba(212, 175, 55, 0.3); }
 
-.m-day-header-bot { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-primary); background: rgba(0,0,0,0.25); padding: 10px; border-radius: 8px; flex-wrap: wrap; gap: 6px; }
-.m-day-header-bot strong { color: var(--gold-light); }
+.m-day-header-bot { display: flex; font-size: clamp(0.68rem, 3vw, 0.8rem); color: var(--text-primary); background: rgba(0,0,0,0.25); padding: 8px 10px; border-radius: 8px; flex-wrap: wrap; gap: 6px 10px; }
+.m-day-header-bot strong { color: var(--gold-light); font-weight: 700; }
+.m-day-header-bot span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.m-day-score { margin-left: auto; color: var(--cherry-dark) !important; background: linear-gradient(135deg, var(--gold-light), var(--gold)); padding: 2px 9px; border-radius: 999px; font-weight: 800; }
+.m-day-score strong { color: var(--cherry-dark) !important; }
 
 .m-day-body { display: none; padding: 14px; border-top: 1px solid var(--cherry-border); background: rgba(0, 0, 0, 0.1); }
 .m-day-body.open { display: block; }
 
 /* ---------- Bảng HKĐQ Các Trụ (Thay thế Hour grid cũ) ---------- */
-.m-hkdq-table-wrap { overflow-x: auto; margin: 0; border: 1px solid var(--cherry-border); border-radius: 8px; background: var(--cherry-surface); -webkit-overflow-scrolling: touch; }
-.m-hkdq-table { width: 100%; border-collapse: collapse; min-width: 700px; }
-.m-hkdq-table th, .m-hkdq-table td { border: 1px solid var(--cherry-border); padding: 8px 6px; text-align: center; vertical-align: top; }
-.m-hkdq-table th { font-weight: 700; background: var(--cherry-dark); color: var(--gold); font-size: 0.75rem; text-transform: uppercase; }
-.row-canchi td { font-weight: 700; color: var(--gold-light); background: rgba(0,0,0,0.2); font-size: 0.75rem; }
-.row-gua td { padding: 6px; }
-.row-relations td { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.5; text-align: left; }
-.m-hkdq-relations { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+/* [TỐI ƯU] Cấu trúc bảng (hàng/cột) giữ nguyên 100% — chỉ tinh chỉnh kích thước,
+   khoảng cách, độ nét để hiển thị gọn & đầy đủ hơn trên màn hình dọc điện thoại. */
+.m-hkdq-table-wrap { overflow-x: auto; margin: 0; border: 1px solid var(--cherry-border); border-radius: 10px; background: var(--cherry-surface); -webkit-overflow-scrolling: touch; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15); }
+.m-hkdq-table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+.m-hkdq-table th, .m-hkdq-table td { border-right: 1px solid var(--cherry-border); border-bottom: 1px solid var(--cherry-border); padding: 6px 4px; text-align: center; vertical-align: top; min-width: clamp(64px, 21vw, 92px); max-width: clamp(64px, 21vw, 92px); overflow-wrap: break-word; word-break: break-word; }
+.m-hkdq-table th { font-weight: 700; background: var(--cherry-dark); color: var(--gold); font-size: clamp(0.6rem, 2.6vw, 0.72rem); text-transform: uppercase; line-height: 1.25; letter-spacing: 0.2px; }
+.row-canchi td { font-weight: 700; color: var(--gold-light); background: rgba(0,0,0,0.22); font-size: clamp(0.64rem, 2.6vw, 0.76rem); }
+
+/* Tiêu đề mỗi cột GIỜ: tên giờ + khung giờ thực (theo Chính Ngọ) + điểm 6 trụ + trạng thái chọn */
+.m-hour-title { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.m-hour-name { font-weight: 800; color: var(--gold); }
+.m-hour-range { font-size: clamp(0.52rem, 2.2vw, 0.62rem); font-weight: 600; color: var(--text-secondary); text-transform: none; letter-spacing: 0; }
+.m-hour-score { font-size: clamp(0.56rem, 2.3vw, 0.66rem); font-weight: 800; color: var(--cherry-dark); background: var(--gold); padding: 1px 6px; border-radius: 999px; }
+.m-hour-check { font-size: clamp(0.8rem, 3vw, 0.95rem); font-weight: normal; }
+/* [MỚI] Dấu Thiên Ất Quý Nhân trên tiêu đề khung Giờ */
+.m-hour-qn { display: inline-flex; font-size: clamp(0.5rem, 2vw, 0.58rem); font-weight: 800; color: #1a0c10; background: linear-gradient(135deg, #FFE9A8, var(--gold)); padding: 1px 4px; border-radius: 6px; box-shadow: 0 0 5px rgba(212,175,55,0.6); vertical-align: middle; margin-left: 2px; }
+.row-gua td { padding: 5px 3px; }
+.row-relations td { font-size: clamp(0.58rem, 2.3vw, 0.68rem); color: var(--text-secondary); line-height: 1.4; text-align: left; }
+.m-hkdq-relations { margin-bottom: 5px; padding-bottom: 5px; border-bottom: 1px dashed rgba(255,255,255,0.1); word-break: break-word; }
 .m-hkdq-relations:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+/* [MỚI] KXĐ (tạp khí) — không đủ căn cứ huyết thống duy nhất để gán 1 họ */
+.tc-kxd { color: var(--text-secondary); font-style: italic; }
+/* [MỚI] Ghi chú Thất Tinh Đả Kiếp / Xung Chi giữa các cặp trụ, hiện dưới Gia Đình/Vai Trò */
+.m-hkdq-note { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; }
+.tc-note { font-size: clamp(0.54rem, 2.1vw, 0.62rem); font-weight: 700; padding: 1px 5px; border-radius: 5px; max-width: 100%; white-space: normal; word-break: break-word; line-height: 1.3; }
+.tc-note--tt { color: #FFB74D; background: rgba(255, 183, 77, 0.15); border: 1px solid rgba(255, 183, 77, 0.35); }
+.tc-note--xung { color: #FF6B6B; background: rgba(255, 107, 107, 0.15); border: 1px solid rgba(255, 107, 107, 0.35); }
+
+/* Cột đầu tiên (TUỔI) ghim cố định khi vuốt ngang, giữ mốc so sánh luôn hiển thị */
+.m-hkdq-table th:first-child, .m-hkdq-table td:first-child { position: sticky; left: 0; z-index: 2; border-right: 1px solid var(--cherry-rose); box-shadow: 2px 0 6px rgba(0,0,0,0.4); }
+.m-hkdq-table th:first-child { background: var(--cherry-dark); z-index: 3; }
+.row-canchi td:first-child { background: #2a1017; }
+.row-gua td:first-child, .row-relations td:first-child { background: var(--cherry-surface); }
 
 /* ---------- Modals ---------- */
 .m-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center; }
@@ -301,17 +363,106 @@ input::placeholder { color: var(--text-muted); }
 .text-warning { color: var(--warning); }
 .text-muted   { color: var(--text-muted); }
 
-.m-print-note { display: none; }
+/* [SỬA] Trước đây khi in, #screen-results bị ép display:block nên TOÀN BỘ danh sách ngày (kể cả
+   ngày chưa chọn) cũng in ra kèm bảng chi tiết đầy đủ — rất rối và không phải điều người dùng cần.
+   Nay chỉ in đúng 3 khối: (1) ghi chú cho khách, (2) danh sách ngày giờ đã chọn (chỉ Giờ đã chọn,
+   không có dòng Gia Đình/Vai Trò/Ghi chú), (3) ấn triện + chữ ký — mọi phần khác của app ẩn khi in.
+   Bảng màu riêng cho bản in (không dùng biến theme tối của app) — tông giấy ngà + đỏ mận + vàng
+   ánh kim, trang trọng, phù hợp xuất PDF màu cao cấp. */
+/* [SỬA] Trước đây font-size/weight/letter-spacing của "TIEN.TQN" và "Hiệu DƯƠNG MINH" chỉ khai
+   báo BÊN TRONG @media print — nghĩa là lúc JS đo độ rộng chữ "TIEN.TQN" (chạy TRƯỚC khi in,
+   khi trang còn ở chế độ màn hình bình thường) thì quy tắc này CHƯA có hiệu lực, nên đo phải kiểu
+   chữ mặc định (không đậm, không cỡ 20px) — ra con số sai, khiến ấn triện lệch cỡ so với chữ thật
+   lúc in. Nay đưa kiểu chữ ra ngoài @media print, áp dụng LUÔN LUÔN (không ảnh hưởng gì trên màn
+   hình vì khối chữ ký vẫn đang ẩn bởi display:none bên dưới) — đảm bảo lúc đo và lúc in dùng
+   chung một kiểu chữ, ấn triện luôn khớp đúng độ rộng chữ thật. */
+.m-print-signer-name { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #7a1f2b; white-space: nowrap; margin-bottom: 4px; }
+.m-print-signer-title { font-size: 14px; font-weight: 800; color: #7a1f2b; letter-spacing: 0.5px; }
+
+.m-print-note, #print-selected-content, .m-print-signature { display: none; }
 @media print {
-    body { background: white !important; color: black !important; font-size: 10px; padding: 0; }
-    .m-header, .m-bottom-nav, #screen-filter, #screen-input, .m-results-bar, .m-btn, .m-sheet, .m-modal, .m-loading-overlay, .m-day-chevron, .m-day-select { display: none !important; }
-    #screen-results { display: block !important; }
-    .m-print-note { display: block !important; padding: 20px; border: 1px solid #333; margin-bottom: 20px; }
-    .m-print-note h2 { color: #333; font-size: 16px; }
-    .m-print-note p { font-size: 12px; color: #555; }
-    #print-selected-content { margin-top: 20px; }
-    .m-main { padding: 0; }
-    .m-day-card { border: 1px solid #ddd !important; break-inside: avoid; page-break-inside: avoid; }
-    .m-day-header { background: #f9f9f9 !important; }
-    .m-day-body { display: block !important; }
+    @page { margin: 16mm 14mm; }
+    html, body { background: #FBF7EE !important; color: #2b1d14 !important; font-size: 12px; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; color-adjust: exact; }
+    .m-header, .m-bottom-nav, .m-main, .m-btn, .m-sheet, .m-modal, .m-loading-overlay, .m-toast { display: none !important; }
+
+    /* ---- Ghi chú cho khách ---- */
+    .m-print-note { display: block !important; padding: 0 0 16px; border: none; border-bottom: 2px solid #C9A227; margin-bottom: 20px; }
+    .m-print-note h2 { color: #7a1f2b; font-size: 18px; text-align: left; margin-bottom: 10px; letter-spacing: 0.6px; font-weight: 800; }
+    .m-print-note p { font-size: 11.5px; color: #3a2a1f; line-height: 1.65; text-align: justify; margin-bottom: 6px; }
+
+    /* ---- Danh sách ngày giờ đã chọn ---- */
+    #print-selected-content { display: block !important; margin-bottom: 28px; }
+    #print-selected-content h3 { font-size: 15px; color: #7a1f2b; margin-bottom: 14px; text-align: left; font-weight: 800; letter-spacing: 0.4px; border-left: 4px solid #C9A227; padding-left: 8px; }
+
+    .m-print-day { margin-bottom: 16px; padding: 10px 12px 12px; border: 1px solid #E3D5B8; border-radius: 8px; background: #FFFFFF; break-inside: avoid; page-break-inside: avoid; box-shadow: 0 1px 3px rgba(122,31,43,0.08); }
+    .m-print-day-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px dashed #D8C7A0; }
+    .m-print-day-date { font-size: 13px; font-weight: 800; color: #7a1f2b; }
+    .m-print-day-meta { font-size: 10.5px; color: #6b5940; font-weight: 600; }
+
+    /* ---- Bảng chi tiết trụ (dùng chung khung với tab Kết Quả, phối màu riêng cho bản in) ---- */
+    .m-hkdq-table-wrap { border: 1px solid #E3D5B8; border-radius: 6px; background: #FFFDF8; overflow: visible; }
+    .m-hkdq-table { width: 100%; }
+    .m-hkdq-table th, .m-hkdq-table td { border-right: 1px solid #E9DFC7; border-bottom: 1px solid #E9DFC7; max-width: none; }
+    .m-hkdq-table th { background: #7a1f2b !important; color: #F7E7B4 !important; font-weight: 700; }
+    .m-hkdq-table th:first-child, .m-hkdq-table td:first-child { position: static; box-shadow: none; border-right: 1px solid #C9A227; }
+    .row-canchi td { background: #F3E7C9 !important; color: #7a1f2b !important; font-weight: 800; }
+    .row-gua td { background: #FFFDF8 !important; }
+    .m-gua-block { background: #FBF3DD !important; border: 1px solid #E3C77A !important; }
+    .m-gua-symbol-stack { color: #7a1f2b !important; }
+    .m-gua-hanh, .m-gua-van { color: #9a7b3f !important; }
+    .m-gua-name { color: #3a2a1f !important; border-top: 1px dashed rgba(122,31,43,0.25) !important; }
+
+    /* [SỬA] .m-hour-name trước đây màu #7a1f2b — TRÙNG với màu nền của <th> (cũng #7a1f2b) nên chữ
+       "GIỜ MÙI/GIỜ THÂN..." biến mất khi in. Nay dùng đúng màu chữ tiêu đề như các trụ khác
+       (#F7E7B4 — cùng màu áp cho Tuổi/Tọa/Ngày/Tháng/Năm) để luôn thấy rõ trên nền đỏ mận. */
+    .m-hour-title { color: #F7E7B4; }
+    .m-hour-name { color: #F7E7B4 !important; }
+    .m-hour-range { color: #F7E7B4 !important; opacity: 0.85; }
+    .m-hour-score { background: #C9A227 !important; color: #3a2510 !important; }
+    .m-hour-qn { background: linear-gradient(135deg, #F7E7B4, #C9A227) !important; color: #3a2510 !important; box-shadow: none !important; }
+
+    /* ---- Ấn triện + chữ ký, canh trái theo yêu cầu ---- */
+    .m-print-signature { display: flex !important; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #D8C7A0; text-align: left; break-inside: avoid; }
+    /* [SỬA] Bỏ kích thước cố định 96px — ấn triện giờ được đo và đồng bộ đúng bằng độ rộng chữ
+       "TIEN.TQN" bằng JavaScript (xem printSelected() trong mobile-ui.js), tin cậy hơn CSS thuần
+       vì không phụ thuộc việc trình duyệt có hỗ trợ giãn chữ (inter-character justify) hay không. */
+    /* [SỬA] Trước đây ấn triện KHÔNG có width/height cố định — hoàn toàn phụ thuộc đoạn JS đo
+       chữ "TIEN.TQN" rồi gán kích thước (trong printSelected()). Nếu người dùng in/xuất PDF bằng
+       cách khác (share/print trực tiếp của trình duyệt, không bấm nút in trong app) thì đoạn JS
+       đó KHÔNG chạy → ảnh hiển thị theo đúng kích thước gốc của file antrien.png (thường rất to).
+       Nay đặt cứng 96px làm kích thước BẢO ĐẢM (đã đo thực tế, khớp đúng độ rộng "TIEN.TQN" ở
+       cỡ chữ 20px đậm) — luôn đúng dù in bằng cách nào. Đoạn JS trong mobile-ui.js vẫn giữ lại để
+       tinh chỉnh chính xác hơn khi in qua nút trong app, nhưng không còn là chỗ dựa duy nhất. */
+    .m-print-seal { width: 96px; height: 96px; object-fit: contain; }
+    .m-print-signer { text-align: left; }
 }
+
+
+/* [MỚI] Ghi chú theo ngày (giao Tiết, năm Tiết khác năm xem) */
+.m-day-note { margin-top: 6px; padding: 6px 8px; font-size: 0.72rem; line-height: 1.45; color: var(--text-secondary); background: rgba(255, 193, 7, 0.08); border-left: 3px solid var(--gold); border-radius: 4px; }
+.m-hour-doi { margin-left: 3px; color: var(--gold); font-weight: 700; }
+@media print { .m-day-note { color: #333 !important; background: #fff6d8 !important; border-left: 3px solid #b8860b; } }
+
+/* v3: phân bổ họ tối ưu 6 trụ */
+.tc-alloc { font-size: 11px; opacity: .85; cursor: help; }
+.tc-note--doi { color: #8a6d00; }
+.tc-note--co { color: #b3261e; font-weight: 600; }
+
+/* [v3.3] Việc cần xem, cách cục, hạng, giao */
+.m-viec-hint { font-size: 0.68rem; color: var(--text-muted); padding-left: 4px; line-height: 1.35; min-height: 0; }
+.m-giao-select { margin-bottom: 8px; }
+.m-giao-note { font-size: 0.68rem; color: var(--text-muted); line-height: 1.4; padding: 4px 4px 0; }
+.row-cachcuc td { font-size: clamp(0.54rem, 2.2vw, 0.64rem); color: var(--text-secondary); line-height: 1.4; text-align: left; vertical-align: top; }
+.row-cachcuc td:first-child { background: var(--cherry-surface); }
+.tc-hang { display: inline-block; font-weight: 800; border-radius: 999px; padding: 0 6px; margin-right: 3px; font-size: 0.9em; }
+.tc-hang--A { background: #2E7D32; color: #fff; }
+.tc-hang--B { background: #C9A227; color: #3a2510; }
+.tc-hang--C { background: rgba(255,255,255,0.18); color: var(--text-primary); }
+/* [v3.6.2] Hạng con theo kinh nghiệm sách */
+.tc-hangcon { display: inline-block; font-weight: 700; border-radius: 999px; padding: 0 6px; margin-right: 3px; font-size: 0.8em; border: 1px solid #D4AF37; color: #D4AF37; }
+.tc-hangcon--3 { background: #D4AF37; color: #3a2510; }
+.tc-cc-nhan { color: var(--gold); font-weight: 700; }
+.tc-pk { color: #ff8a80; font-weight: 700; cursor: help; }
+.tc-b37 { color: #ffcc80; cursor: help; }
+/* [v3.6] Khối thông tin Tuổi xem 2 trong ô cách cục của giờ */
+.tc-tuoi2 { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.25); }
