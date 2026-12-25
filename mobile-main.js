@@ -322,7 +322,7 @@
                 if (firstInput) firstInput.focus();
             }, 400);
 
-            console.log('✅ Trạch Nhật Đại Quái - TIEN.TQN v3.7.3 - Sẵn sàng!');
+            console.log('✅ Trạch Nhật Đại Quái - TIEN.TQN v3.7.4 - Sẵn sàng!');
             console.log('   🍒 Phiên bản Cherry Mobile');
             console.log('   📱 Tối ưu cho điện thoại');
             console.log('   👤 By TIEN.TQN');
