@@ -293,7 +293,7 @@ window.renderInputCards = function renderInputCards() {
     if (!d) return;
     const theTuoi = (info) => { const cc = info.canChi; return `<div class="m-info-row"><span class="m-info-label">Can Chi</span><span class="m-info-value">${cc}</span></div><div class="m-info-row"><span class="m-info-label">Lục Thập Hoa Giáp</span><span class="m-info-value">${LUC_THAP_NAP_AM_MAP[cc] || 'N/A'}</span></div><div class="m-info-row"><span class="m-info-label">Lạc Thư Hoa Giáp</span><span class="m-info-value">${LAC_THU_NAP_AM_MAP[cc] || 'N/A'}</span></div><div class="m-info-row m-info-row--col"><span class="m-info-label">Quẻ HKĐQ</span>${renderGuaVisual(cc, getHanhFromCanChi(cc), getVanFromCanChi(cc), queMacDinhCuaCanChi(cc))}</div>`; };
     let tuoiHtml = theTuoi(d.birthInfo);
-    if (d.birthInfo2) tuoiHtml += `<div class="m-info-row" style="margin-top:8px;"><span class="m-info-label text-gold">TUỔI XEM 2</span><span class="m-info-value">${d.birthYear2}</span></div>` + theTuoi(d.birthInfo2);
+    if (d.birthInfo2) tuoiHtml += `<div class="m-info-row" style="margin-top:8px;"><span class="m-info-label text-gold">TUỔI XEM 2</span><span class="m-info-value">${d.birthYear2}</span></div>` + theTuoi(d.birthInfo2) + renderCapTuoiHtml(d);
     document.getElementById('card-tuoi').innerHTML = tuoiHtml;
 
     const toaInfo = d.toaInfo;
@@ -339,6 +339,39 @@ function queMacDinhCuaCanChi(cc) {
     const ques = layDanhSachQueMobile(cc);
     if (ques.length < 2) return ques[0] || undefined;
     return ques.find(q => timThongTinQue(q).some(tt => tt.vaiTroTongQuat === 'Phụ Mẫu')) || ques[0];
+}
+// [v3.7.5] Quan hệ Đại Quái giữa Tuổi xem và Tuổi xem 2: CHỈ GHI CHÚ, không lọc giờ, không đổi hạng, điểm hay thứ tự. Cùng cách xét với bot 1.27.0.
+// Mỗi tuổi lấy quẻ cố định theo Can Chi nên quái vận, ngũ hành, Thất Tinh, phạm kỵ không đổi theo ngày. Thân duyên đổi theo ngày
+// (họ do bộ giải phân bổ cho từng nhật khóa) nên chỉ nêu "ho": các họ mà nếu cả hai tuổi cùng được xếp vào thì có thân duyên.
+// Nguồn: tài liệu Học Viện Phong Thủy Minh Việt, phạm kỵ (tr.88-100), thân duyên cứu xung (tr.110-111); "Tổng hợp Huyền Không Đại Quái V2".
+function capTuoi(ccA, ccB) {
+    const [a, b] = [ccA, ccB].map(cc => ({ canChi: cc, chi: cc.split(' ')[1] || '', que: queMacDinhCuaCanChi(cc) }));
+    const xung = LUC_XUNG_MAP[a.chi] === b.chi;
+    const hoCua = q => (HKDQ_DATABASE[q] || []).map(x => x.giaDinh), hoB = hoCua(b.que);
+    const ho = hoCua(a.que).filter((f, i, l) => l.indexOf(f) === i && hoB.includes(f) && (!xung || _cuuXungTrongHo(a.que, b.que, f)));
+    return { a, b, xung, ho, r: quanHeGiaoCanChi(ccA, ccB, { queA: a.que, queB: b.que, phanBo: true }) };
+}
+function capTuoiText(d) {
+    if (!d || !d.birthInfo || !d.birthInfo2) return '';
+    const c = capTuoi(d.birthInfo.canChi, d.birthInfo2.canChi), r = c.r;
+    if (!r || !c.a.que || !c.b.que) return '';
+    const ten = l => [...l].map(x => x === 'Điên Đảo Ai Tinh' ? 'Ai Tinh' : x).join(', '), p = [], them = [], ho = c.ho.map(h => 'họ ' + h).join(' hoặc ');
+    let kq;
+    if (r.qv.length) p.push('quái vận ' + ten(r.qv));
+    if (r.nh.length) p.push('ngũ hành ' + ten(r.nh));
+    if (r.thatTinh) p.push('Thất Tinh');
+    if (r.phamKy.length) kq = `<b>kỵ</b>, hai chi ${c.a.chi} và ${c.b.chi} xung nhau nên quan hệ quái vận, ngũ hành không dùng được`;
+    else if (p.length) kq = (r.cucAm && !r.nh.length && !r.thatTinh ? '<b>có giao nhưng không tốt</b>' : '<b>hợp</b>') + ', ' + p.join('; ');
+    else if (c.a.que === c.b.que) kq = '<b>không kỵ</b>, hai tuổi cùng một quẻ';
+    else kq = '<b>không hợp, không kỵ</b>' + (r.dongVan || r.dongHanh ? ', chỉ cùng ' + [r.dongVan ? 'vận' : '', r.dongHanh ? 'ngũ hành' : ''].filter(Boolean).join(' và ') : '') + (c.xung ? `, hai chi ${c.a.chi} và ${c.b.chi} xung nhau` : '');
+    if (r.canhBao37) them.push('Hợp Thập ngũ hành ở đây là cặp 3–7, nên thận trọng');
+    if (r.cucAm) them.push('Ai Tinh cặp 6-8 là cực âm, không tốt');
+    if (ho) them.push(`Ngày nào hai tuổi cùng được xếp vào ${ho} thì ${r.phamKy.length ? 'thân duyên cứu được xung' : 'thêm thân duyên'}`);
+    return `Tuổi ${d.birthYear} (${c.a.que}) với tuổi ${d.birthYear2} (${c.b.que}): ${kq}. ${them.map(x => x + '. ').join('')}Chỉ để tham khảo, không dùng để loại giờ.`;
+}
+function renderCapTuoiHtml(d) {
+    const t = capTuoiText(d);
+    return t ? `<div id="cap-tuoi-note" class="m-info-row m-info-row--col" style="margin-top:8px;"><span class="m-info-label text-gold">ĐẠI QUÁI GIỮA HAI TUỔI</span><span style="font-size:13px;line-height:1.6;font-weight:400;">${t}</span></div>` : '';
 }
 // [v3.6] Tọa có thể giao quẻ lưu niên không (xét riêng cặp Tọa–Năm, chưa có ngữ cảnh nhật khóa: thân duyên = chung một họ bất kỳ).
 function toaGiaoLuuNien(d, namCanChi) {
