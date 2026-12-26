@@ -733,13 +733,13 @@ function createFilterGiao() {
             <option value="tat">Hạng giờ: hiện tất cả (A, B, C)</option>
             <option value="AB">Hạng giờ: chỉ A và B</option>
             <option value="A">Hạng giờ: chỉ A</option>
-            <option value="A-con">Hạng giờ: chỉ A có hạng con (Lý tưởng, Tốt, Được)</option>
+            <option value="A-con">Hạng giờ: chỉ A có hạng con tứ trụ (lý tưởng, tốt, được)</option>
         </select>
         <select id="sap-xep" class="m-giao-select">
             <option value="lich">Sắp xếp ngày: theo lịch</option>
             <option value="tot-nhat">Sắp xếp ngày: ngày tốt nhất lên trước</option>
         </select>
-        <div class="m-giao-note"><b>Giao</b>: có 4 cách là quái vận, ngũ hành, thân duyên và Thất Tinh Đả Kiếp.<br><b>Phạm kỵ</b>: hai quẻ có địa chi xung nhau mà không được thân duyên cứu (khác họ, hoặc cùng họ nhưng cả hai là Tử Tức cùng Âm hay cùng Dương, sách tr.110–111). Quan hệ quái vận, ngũ hành giữa hai quẻ này không được tính.<br><b>Cặp 3–7</b>: Hợp Thập ngũ hành vẫn tính cặp 3–7 nhưng gắn nhãn ⚠3–7 (sách không dùng 7–3 cho ngũ hành).<br><b>Hạng</b>: A khi cả Giờ, Tháng, Năm giao Ngày, không phạm kỵ, không cô âm dương và Tam Tài giao mức vừa (Việc không cần giao như Hội chợ thì bỏ điều kiện giao). B khi có ít nhất 2 trụ giao Ngày. C là còn lại.<br><b>Hạng con</b> (sách tr.77, xét Huyền Không Ngũ Hành của Giờ, Ngày, Tháng, Năm chia 2 cặp): Lý tưởng = 1 Hợp thập + 1 Hà Đồ; Tốt = 2 Hợp thập cùng loại (như 9-1-9-1); Được = 2 Hà Đồ đúng bộ 16 với 38, 49 với 16, 38 với 27. Ở đây Hợp thập không tính cặp 3–7.<br><b>Thứ tự</b>: cùng hạng thì giờ có hạng con cao xếp trước. "Ngày tốt nhất" xếp theo số giờ A, rồi hạng con của các giờ A, rồi số giờ B, rồi điểm.<br><b>Lấy quẻ</b>: mỗi trụ một quẻ (Tọa theo độ số; Can Chi có 2 quẻ lấy quẻ Phụ Mẫu). Thân duyên xét theo họ đã phân bổ của chính nhật khóa.<br><b>Lưu niên</b>: khi cần Tam Tài giao, Tọa phải giao quẻ lưu niên (sách 8.3). Nếu Tuổi và Tọa không giao nhau (ví dụ Canh Thìn với Giáp Tuất), bật Tam Tài giao sẽ loại mọi giờ; chọn "tắt" để xem tiếp.</div>`;
+        <div class="m-giao-note"><b>Giao</b>: có 4 cách là quái vận, ngũ hành, thân duyên và Thất Tinh Đả Kiếp.<br><b>Phạm kỵ</b>: hai quẻ có địa chi xung nhau mà không được thân duyên cứu (khác họ, hoặc cùng họ nhưng cả hai là Tử Tức cùng Âm hay cùng Dương, sách tr.110–111). Quan hệ quái vận, ngũ hành giữa hai quẻ này không được tính.<br><b>Cặp 3–7</b>: Hợp Thập ngũ hành vẫn tính cặp 3–7 nhưng gắn nhãn ⚠3–7 (sách không dùng 7–3 cho ngũ hành).<br><b>Hạng</b>: A khi cả Giờ, Tháng, Năm giao Ngày, không phạm kỵ, không cô âm dương và Tam Tài giao mức vừa (Việc không cần giao như Hội chợ thì bỏ điều kiện giao và điều kiện hành), <b>và ngũ hành phải hợp</b> (xem Hành và vận). B khi có ít nhất 2 trụ giao Ngày, gồm cả giờ chỉ hợp về vận. C là còn lại.<br><b>Hành và vận</b> xét riêng, đếm riêng ở từng giờ. Nền là các cặp Tuổi–Tọa, Tuổi–Ngày, Tọa–Ngày; trụ là Giờ, Tháng, Năm với Ngày. Hành đạt khi hợp ở mọi cặp nền và ít nhất 2 trụ. Vận cũng đạt như vậy thì giờ A ghi <b>Lý tưởng</b> và xếp trước (sách tr.77 mục 4). Hành hợp: cùng hành, hợp thập, Hà Đồ, hợp ngũ, hợp thập ngũ, hoặc sinh nhập, khắc nhập. Bắt buộc hành là từ kinh nghiệm và kiến thức riêng của Thầy.<br><b>Bộ lọc 2A, 2B</b>: 2A lọc theo hành, 2B lọc theo vận, chọn ở đâu thì chỉ xét ở đó.<br><b>Hạng con tứ trụ</b> (sách tr.77 mục 2, xét Huyền Không Ngũ Hành của Giờ, Ngày, Tháng, Năm chia 2 cặp): Lý tưởng = 1 Hợp thập + 1 Hà Đồ; Tốt = 2 Hợp thập cùng loại (như 9-1-9-1); Được = 2 Hà Đồ đúng bộ 16 với 38, 49 với 16, 38 với 27. Ở đây Hợp thập không tính cặp 3–7.<br><b>Thứ tự</b>: cùng hạng thì giờ Lý tưởng (hành và vận đều hợp) xếp trước, rồi tới hạng con cao. "Ngày tốt nhất" xếp theo số giờ A, rồi hạng con của các giờ A, rồi số giờ B, rồi điểm.<br><b>Lấy quẻ</b>: mỗi trụ một quẻ (Tọa theo độ số; Can Chi có 2 quẻ lấy quẻ Phụ Mẫu). Thân duyên xét theo họ đã phân bổ của chính nhật khóa.<br><b>Lưu niên</b>: khi cần Tam Tài giao, Tọa phải giao quẻ lưu niên (sách 8.3). Nếu Tuổi và Tọa không giao nhau (ví dụ Canh Thìn với Giáp Tuất), bật Tam Tài giao sẽ loại mọi giờ; chọn "tắt" để xem tiếp.</div>`;
     // Ô đối lập loại trừ nhau
     [['hkdq-phaiCoThatTinh', 'hkdq-khongThatTinh'], ['hkdq-phaiCoHuynhDe', 'hkdq-khongHuynhDe']].forEach(([a, b]) => {
         const ea = document.getElementById(a), eb = document.getElementById(b);
@@ -749,10 +749,14 @@ function createFilterGiao() {
 function renderCachCucHtml(giaoInfo, dg, preset, hang, coAD) {
     const parts = [];
     parts.push(`<span class="tc-hang tc-hang--${hang}">Hạng ${hang}</span>`);
+    // [v3.8] Hành và vận xét riêng: hành đạt mới lên A, vận đạt thêm là lý tưởng.
+    const xetHanh = _xetHanh(giaoInfo), hv = giaoInfo.hanhVan;
+    if (xetHanh && hang === 'A' && hv.hanhDat && hv.vanDat) parts.push(`<span class="tc-hangcon tc-hangcon--3" title="Sách tr.77 mục 4: ngũ hành và quái vận đều hợp là lý tưởng">Lý tưởng: hành và vận đều hợp</span>`);
     // [v3.6.2] Hạng con theo kinh nghiệm sách (tr.77)
     const hc = giaoInfo && giaoInfo.cachCuc ? giaoInfo.cachCuc.hangCon : 0;
-    if (hc) parts.push(`<span class="tc-hangcon tc-hangcon--${hc}" title="Kinh nghiệm sách tr.77, xét ngũ hành 4 trụ Giờ–Ngày–Tháng–Năm">${HANG_CON_TEN[hc]}: ${HANG_CON_MO_TA[hc]}</span>`);
-    if (hang !== 'A' && (!preset || preset.giao)) { const ly = lyDoChuaHangA(giaoInfo, coAD); if (ly.length) parts.push(`<span class="tc-b37" title="Điều kiện hạng A: cả 3 trụ Giờ, Tháng, Năm giao Ngày; không phạm kỵ; không cô âm dương; Tam Tài giao mức vừa">Chưa lên A: ${ly.join('; ')}</span>`); }
+    if (hc) parts.push(`<span class="tc-hangcon tc-hangcon--${hc}" title="Kinh nghiệm sách tr.77, xét ngũ hành 4 trụ Giờ–Ngày–Tháng–Năm">${xetHanh ? 'Tứ trụ ' + HANG_CON_TEN[hc].toLowerCase() : HANG_CON_TEN[hc]}: ${HANG_CON_MO_TA[hc]}</span>`);
+    if (hang !== 'A' && (!preset || preset.giao)) { const ly = lyDoChuaHangA(giaoInfo, coAD); if (ly.length) parts.push(`<span class="tc-b37" title="Điều kiện hạng A: cả 3 trụ Giờ, Tháng, Năm giao Ngày; không phạm kỵ; không cô âm dương; Tam Tài giao mức vừa${xetHanh ? '; hành hợp đủ các cặp Tuổi, Tọa, Ngày và ít nhất 2 trụ với Ngày' : ''}">Chưa lên A: ${ly.join('; ')}</span>`); }
+    if (xetHanh) parts.push(`<span title="Nền: các cặp Tuổi, Tọa, Ngày với nhau. Trụ: Giờ, Tháng, Năm với Ngày. Hành và vận đếm riêng.">Hành: nền ${hv.soNen - hv.nenThieuHanh.length}/${hv.soNen}, trụ ${hv.truHanh}/3 · Vận: nền ${hv.soNen - hv.nenThieuVan.length}/${hv.soNen}, trụ ${hv.truVan}/3</span>`);
     if (dg.nhan.length) parts.push(`<span class="tc-cc-nhan">${dg.nhan.join(' · ')}</span>`);
     // [v3.6.4] Nhãn tham khảo: Phụ mẫu tam ban quái (ngoài sách) và Thoái thần (sách tr.112–113)
     const ccx = giaoInfo && giaoInfo.cachCuc ? giaoInfo.cachCuc : {};
@@ -1400,7 +1404,7 @@ function quaLocQuanHe(filterState, dsMenhChu, thoPhamKy) {
     return true;
 }
 
-// [v3.7] Đánh giá giao / việc / mức chuẩn / hạng cho một giờ, mọi Mệnh chủ đều phải đạt. Trả về { hang, hangCon } hoặc null nếu loại.
+// [v3.7] Đánh giá giao / việc / mức chuẩn / hạng cho một giờ, mọi Mệnh chủ đều phải đạt. Trả về { hang, hangCon, lyTuong, hanhThieu } hoặc null nếu loại.
 // Tách từ computeFilteredDates, không đổi logic. nc = { viecPreset, cheDoGiao, mucChuan, canGiao, giaoState, filterState }.
 function danhGiaGioChoMenhChu(dsMenhChu, nc) {
     const { viecPreset, cheDoGiao, mucChuan, canGiao, giaoState, filterState } = nc;
@@ -1418,6 +1422,7 @@ function danhGiaGioChoMenhChu(dsMenhChu, nc) {
         if (canGiao && !gi.luuNienGiaoToa) { loai = true; return; }
         if (giaoState.khongPhamKy && gi.phamKy.length) { loai = true; return; }
         mc.hang = viecPreset ? mc.dg.hang : hangChung(gi, mc.coAD);
+        mc.chanHanh = viecPreset ? !!mc.dg.chanHanh : mc.hang !== 'A' && hangChung({ ...gi, hanhTruoc: false }, mc.coAD) === 'A';   // [v3.8] chỉ vì hành mà chưa lên A
     });
     if (loai) return null;
     // Hạng của giờ = hạng thấp nhất trong các Mệnh chủ
@@ -1427,7 +1432,11 @@ function danhGiaGioChoMenhChu(dsMenhChu, nc) {
     // [v3.6.2] Hạng con = mức thấp nhất trong các Mệnh chủ (thường như nhau vì chỉ xét 4 trụ nhật khóa)
     const hangCon = Math.min(...dsMenhChu.map(mc => (mc.giaoInfo.cachCuc && mc.giaoInfo.cachCuc.hangCon) || 0));
     if (filterState.hangMin === 'A-con' && (hang !== 'A' || !hangCon)) return null;
-    return { hang, hangCon };
+    // [v3.8] Lý tưởng: hạng A, hành và vận đều hợp với mọi Mệnh chủ. hanhThieu: giờ chỉ vì hành mà chưa lên A thì ghi các cặp chưa hợp.
+    const lyTuong = hang === 'A' && dsMenhChu.every(mc => _xetHanh(mc.giaoInfo) && mc.giaoInfo.hanhVan.hanhDat && mc.giaoInfo.hanhVan.vanDat) ? 1 : 0;
+    const vuongHanh = hang !== 'A' && dsMenhChu.every(mc => mc.hang === 'A' || mc.chanHanh);
+    const hanhThieu = vuongHanh ? [...new Set(dsMenhChu.flatMap(mc => mc.chanHanh ? (mc.giaoInfo.hanhVan.nenThieuHanh.length ? mc.giaoInfo.hanhVan.nenThieuHanh : ['trụ']) : []))] : null;
+    return { hang, hangCon, lyTuong, hanhThieu };
 }
 
 async function computeFilteredDates(d, filterState, datesOverride) {
@@ -1538,7 +1547,7 @@ async function computeFilteredDates(d, filterState, datesOverride) {
                         const r2 = resolveTruGio(hourCanChiText, variant.truNen2);
                         dsMenhChu.push({ ten: 'Tuổi 2', ccMap: { ...ccNen, tuoi: d.birthInfo2.canChi }, sol: r2.sol6, ctx: nguCanhTuLoiGiai(r2.sol6), ketQuaGio: r2.ketQua });
                     }
-                    dsMenhChu.forEach(mc => { mc.giaoInfo = phanTichGiaoNhatKhoa(mc.ccMap, mc.ctx); });
+                    dsMenhChu.forEach(mc => { mc.giaoInfo = phanTichGiaoNhatKhoa(mc.ccMap, mc.ctx); mc.giaoInfo.hanhTruoc = filterState.hanhTruoc; });
                     const mc0 = dsMenhChu[0];
                     // Cặp/trụ có Tuổi thì xét cho MỌI Mệnh chủ (Tuổi xem 2 "xét tương tự"); trụ khác xét 1 lần. Cặp có Tọa mà không nhập Tọa thì bỏ qua.
                     const mcCho = keys => keys.includes('tuoi') ? dsMenhChu : [mc0];
@@ -1568,7 +1577,7 @@ async function computeFilteredDates(d, filterState, datesOverride) {
 
                     const gioDG = danhGiaGioChoMenhChu(dsMenhChu, ngCanh);
                     if (!gioDG) continue;
-                    const { hang, hangCon } = gioDG;
+                    const { hang, hangCon, lyTuong, hanhThieu } = gioDG;
                     let cachCucHtml = renderCachCucHtml(mc0.giaoInfo, mc0.dg, viecPreset, mc0.hang, mc0.coAD);
                     if (coTuoi2) { const m2 = dsMenhChu[1]; cachCucHtml += `<div class="tc-tuoi2"><b>Tuổi 2 (${m2.ccMap.tuoi}):</b><br>${renderCachCucHtml(m2.giaoInfo, m2.dg, viecPreset, m2.hang, m2.coAD)}</div>`; }
                     if (satNamGio.length) cachCucHtml += `<br><span class="tc-pk" title="Tọa phạm sát của năm Tiết ${hourPil.namCanChi}: kiêng động thổ, tu tạo ở Tọa này">⚠ Tọa phạm ${satNamGio.join(', ')}</span>`;
@@ -1586,11 +1595,11 @@ async function computeFilteredDates(d, filterState, datesOverride) {
                     const thienAt = getThienAtQuyNhan(dayCan, hourPil.tietKhi, hourChi);
 
                     if (doiThang) dateInfo.doiTietTrongNgay.push({ chi: h.chi, thang: hourPil.thangCanChi, nam: hourPil.namCanChi, tietKhi: hourPil.tietKhi });
-                    passingHours.push({ chi: h.chi, hour: h.hour, hourCanChi: hourCanChiText, queGio: gioResolved.que, hanhGioArr, vanGioArr, totalScore, bestHanhRel, bestVanRel, pillarScore6, hourRange, ketQuaGio: gioResolved.ketQua, canhBaoGio, thienAt, tietKhiGio: hourPil.tietKhi, thangCanChiGio: hourPil.thangCanChi, namCanChiGio: hourPil.namCanChi, doiThang, nearTiet, hang, hangCon, cachCucHtml,
+                    passingHours.push({ chi: h.chi, hour: h.hour, hourCanChi: hourCanChiText, queGio: gioResolved.que, hanhGioArr, vanGioArr, totalScore, bestHanhRel, bestVanRel, pillarScore6, hourRange, ketQuaGio: gioResolved.ketQua, canhBaoGio, thienAt, tietKhiGio: hourPil.tietKhi, thangCanChiGio: hourPil.thangCanChi, namCanChiGio: hourPil.namCanChi, doiThang, nearTiet, hang, hangCon, lyTuong, hanhThieu, luat8: filterState.hanhTruoc !== false, cachCucHtml,
                         soGiaoDia: Math.min(...dsMenhChu.map(mc => mc.giaoInfo.soGiaoDia)), soGiaoNhan: Math.min(...dsMenhChu.map(mc => mc.giaoInfo.soGiaoNhan)), satNamToa: satNamGio });
                 }
 
-                passingHours.sort((a, b) => (THU_TU_HANG[a.hang] - THU_TU_HANG[b.hang]) || (b.hangCon - a.hangCon) || (b.totalScore - a.totalScore));
+                passingHours.sort((a, b) => (THU_TU_HANG[a.hang] - THU_TU_HANG[b.hang]) || (b.lyTuong - a.lyTuong) || (b.hangCon - a.hangCon) || (b.totalScore - a.totalScore));
                 if (passingHours.length > 0) {
                     filtered.push({ ...dateInfo, dayScore: Math.max(...passingHours.map(h => h.totalScore)), passingHours, soGioA: passingHours.filter(h => h.hang === 'A').length, diemHangConA: passingHours.filter(h => h.hang === 'A').reduce((n, h) => n + h.hangCon, 0), soGioB: passingHours.filter(h => h.hang === 'B').length });
                 }
@@ -1740,7 +1749,7 @@ window.renderDayCard = function renderDayCard(dayInfo, idx) {
         const qnLabel = h.thienAt ? (h.thienAt.indexOf('Dương') === 0 ? 'DQN' : 'AQN') : '';
         const qnHtml = qnLabel ? `<span class="m-hour-qn" title="Thiên Ất Quý Nhân (${h.thienAt})">★${qnLabel}</span>` : '';
         const titleHtml = `<div class="m-hour-title" onclick="window.toggleHourSelect(event, '${hourKey}', '${h.chi}', this)">
-                <span class="m-hour-name">GIỜ ${h.chi.toUpperCase()} ${h.hang ? `<span class="tc-hang tc-hang--${h.hang}">${h.hang}</span>` : ''}${h.hangCon ? `<span class="tc-hangcon tc-hangcon--${h.hangCon}">${HANG_CON_TEN[h.hangCon]}</span>` : ''}${qnHtml}${h.doiThang ? '<span class="m-hour-doi" title="Giờ này đã sang Tiết mới: Tháng ' + h.thangCanChiGio + ', Năm ' + h.namCanChiGio + '">⚑</span>' : ''}</span>
+                <span class="m-hour-name">GIỜ ${h.chi.toUpperCase()} ${h.hang ? `<span class="tc-hang tc-hang--${h.hang}">${h.hang}</span>` : ''}${h.lyTuong ? '<span class="tc-hangcon tc-hangcon--3">Lý tưởng</span>' : ''}${h.hangCon ? `<span class="tc-hangcon tc-hangcon--${h.hangCon}">Tứ trụ ${HANG_CON_TEN[h.hangCon].toLowerCase()}</span>` : ''}${qnHtml}${h.doiThang ? '<span class="m-hour-doi" title="Giờ này đã sang Tiết mới: Tháng ' + h.thangCanChiGio + ', Năm ' + h.namCanChiGio + '">⚑</span>' : ''}</span>
                 <span class="m-hour-range">${h.hourRange || ''}</span>
                 <span class="m-hour-score">🔆 ${h.pillarScore6}</span>
                 <span class="m-hour-check" id="chk-hr-${hourKey}">${isHourSelected ? '✅' : '☐'}</span>

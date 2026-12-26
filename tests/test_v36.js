@@ -1,5 +1,5 @@
 // ==========================================
-// KIỂM THỬ v3.6 / v3.6.1 / v3.6.2 / v3.6.3 / v3.6.4 / v3.6.5 / v3.7.1 — chạy: node tests/test_v36.js (từ thư mục app). Không cần cài thêm gì.
+// KIỂM THỬ v3.6 / v3.6.1 / v3.6.2 / v3.6.3 / v3.6.4 / v3.6.5 / v3.7.1 / v3.8.0 — chạy: node tests/test_v36.js (từ thư mục app). Không cần cài thêm gì.
 // Nạp các file lõi vào một ngữ cảnh giả lập trình duyệt rồi kiểm từng thay đổi của v3.6 và các bất biến cũ.
 // ==========================================
 const vm = require('vm'), fs = require('fs'), path = require('path');
@@ -267,6 +267,20 @@ const gioList = r => r.flatMap(d => d.passingHours.map(h => ({ d, h })));
         ok(await G('demGioGiaoChuan')(d1, 2026) === 218, 'Đo điều kiện giao Chuẩn 1993/120° năm 2026 = 218 giờ');
         const rTh = await loc(1993, 120, 2026, { viec: 'Nhập trạch (nhà mới)' });
         ok(soGio(rTh) === 218, 'Bộ lọc chính NT Chuẩn 1993/120° 2026 vẫn 218 giờ');
+    }
+
+    // ---------- v3.8 Hành và vận xét riêng ----------
+    section('v3.8 Hành phải hợp mới lên A, vận hợp thêm là Lý tưởng');
+    for (const [by, deg, viec, t2] of [[1985, 90, 'Nhập trạch (nhà mới)', null], [1978, null, 'Khai trương', null], [1993, 180, '', 1995], [1985, 315, 'Hội chợ, triển lãm, bán đấu giá', null]]) {
+        const moi = gioList(await loc(by, deg, 2027, { viec, mucChuan: 'co-ban' }, t2)), cu = gioList(await loc(by, deg, 2027, { viec, mucChuan: 'co-ban', hanhTruoc: false }, t2));
+        const ten = `${by}/${deg}/${viec || 'chung'}`, cuTheo = new Map(cu.map(x => [x.d.jdn + x.h.chi, x.h.hang]));
+        ok(moi.length === cu.length, ten + ': không mất giờ nào');
+        ok(moi.every(x => x.h.hang === cuTheo.get(x.d.jdn + x.h.chi) || (x.h.hang === 'B' && cuTheo.get(x.d.jdn + x.h.chi) === 'A' && x.h.hanhThieu)), ten + ': hạng chỉ đổi A xuống B khi hành chưa hợp');
+        const dem = h => [...h.cachCucHtml.matchAll(/Hành: nền (\d)\/(\d), trụ (\d)\/3 · Vận: nền (\d)\/(\d), trụ (\d)\/3/g)].map(m => m.slice(1).map(Number));
+        if (/^Hội chợ/.test(viec)) ok(moi.every(x => x.h.hang === cuTheo.get(x.d.jdn + x.h.chi)), ten + ': được miễn điều kiện hành');
+        else ok(moi.filter(x => x.h.hang === 'A').every(x => dem(x.h).length === (t2 ? 2 : 1) && dem(x.h).every(m => m[0] === m[1] && m[2] >= 2)), ten + ': mọi giờ A đủ hành');
+        ok(moi.filter(x => x.h.hang === 'A').every(x => !!x.h.lyTuong === dem(x.h).every(m => m[0] === m[1] && m[2] >= 2 && m[3] === m[4] && m[5] >= 2)), ten + ': Lý tưởng đúng khi hành và vận đều đủ');
+        ok(cu.every(x => !/Hành: nền|Lý tưởng: hành/.test(x.h.cachCucHtml) && !x.h.lyTuong), ten + ': tắt luật mới thì như bản 3.7.5');
     }
 
     console.log(`\nKẾT QUẢ: ${pass} đạt, ${fail} lỗi`);

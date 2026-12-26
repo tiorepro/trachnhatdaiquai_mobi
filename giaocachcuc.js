@@ -187,6 +187,46 @@ function _tamBanTuTru(canChiMap, qc) {
     return TAM_BAN_TEN[vs[0] % 3];
 }
 
+// ---------- [v3.8] HÀNH VÀ VẬN XÉT RIÊNG ----------
+// Luật của Thầy (26/12/2026, từ kinh nghiệm và kiến thức riêng của Thầy): giờ hạng A phải tốt về HÀNH; vận tốt thêm thì là lý tưởng; chỉ tốt về vận thì không lên A.
+//   Cặp nền: Tuổi–Tọa, Tuổi–Ngày, Tọa–Ngày đều hợp hành (không nhập Tọa thì chỉ Tuổi–Ngày). Trụ: ít nhất 2 trong 3 trụ Giờ, Tháng, Năm hợp hành với Ngày.
+//   Việc không đòi giao với Tuổi, Tọa (Hội chợ, đấu giá, việc ngắn ngày) được miễn điều kiện hành.
+//   Hợp hành: cùng hành, hợp thập, Hà Đồ, hợp ngũ, hợp thập ngũ, hoặc sinh nhập, khắc nhập theo trụ nhận Tuổi > Tọa > Ngày > Tháng > Năm > Giờ. Cặp 3–7 vẫn nhận kèm cảnh báo.
+//   Hợp vận: cùng vận, hợp ngũ, hợp thập, hợp thập ngũ, Hà Đồ, Ai Tinh (trừ cặp 6-8 cực âm). Hai trụ xung chi mà không có thân duyên cứu thì không tính cả hành lẫn vận.
+// Sách (Minh Việt): các cách hợp hành với Tọa và gia chủ tr.60–61; vận không bắt buộc tr.56; "Lý tưởng: Ngũ hành + Quái Vận đều hợp. Tốt: Ngũ hành hợp + Quái vận không hợp" tr.77 mục 4.
+// Hợp ngũ, hợp thập ngũ cho hành: theo tr.99–100, 109; tr.75 lại ghi chỉ dùng cho vận.
+const CAP_NEN_HANH = [['tuoi', 'toa'], ['tuoi', 'ngay'], ['toa', 'ngay']], TRU_HANH_NGAY = ['gio', 'thang', 'nam'];   // trong mỗi cặp nền, trụ nhận đứng trước
+function _hanhVanRieng(canChiMap, qc, rel) {
+    const xet = (nhan, kia) => {
+        const r = rel(nhan, kia);
+        if (!r) return null;
+        const xung = LUC_XUNG_MAP[canChiMap[nhan].split(' ')[1]] === canChiMap[kia].split(' ')[1];
+        if (xung && !r.thanDuyen) return { hanh: false, van: false };
+        const hs = k => chiTietQueCuaCanChi(canChiMap[k], qc[k]).map(x => x.h);
+        const hanh = r.nh.length > 0 || r.dongHanh || hs(nhan).some(a => hs(kia).some(b => checkDirectedRelations(a, b).length > 0));
+        return { hanh, van: r.dongVan || r.qv.some(x => !(x === 'Điên Đảo Ai Tinh' && r.cucAm)) };
+    };
+    const nen = CAP_NEN_HANH.map(([a, b]) => ({ ten: TRU_KEY_NGAN[a] + '–' + TRU_KEY_NGAN[b], kq: xet(a, b) })).filter(x => x.kq);
+    const tru = TRU_HANH_NGAY.map(k => ({ ten: TRU_KEY_NGAN[k], kq: xet('ngay', k) })).filter(x => x.kq);
+    const o = { soNen: nen.length, soTru: tru.length };
+    [['hanh', 'Hanh'], ['van', 'Van']].forEach(([f, T]) => {
+        o['nenThieu' + T] = nen.filter(x => !x.kq[f]).map(x => x.ten);
+        o['tru' + T] = tru.filter(x => x.kq[f]).length;
+        o[f + 'Dat'] = !o['nenThieu' + T].length && o['tru' + T] >= 2;
+    });
+    return o;
+}
+// Luật xét hành trước có đang dùng cho giờ này không (bot tắt khi in lại đơn cũ).
+function _xetHanh(giaoInfo) { return !!giaoInfo.hanhVan && giaoInfo.hanhTruoc !== false; }
+function lyDoHanhChuaHop(giaoInfo) {
+    const v = giaoInfo.hanhVan, r = [];
+    if (!_xetHanh(giaoInfo) || v.hanhDat) return r;
+    if (v.nenThieuHanh.length) r.push('hành chưa hợp ở ' + v.nenThieuHanh.join(', '));
+    if (v.truHanh < 2) r.push(`mới ${v.truHanh}/3 trụ Giờ-Tháng-Năm hợp hành với Ngày`);
+    if (v.vanDat) r.push('chỉ hợp về vận');
+    return r;
+}
+
 // ---------- PHÂN TÍCH GIAO & CÁCH CỤC CỦA 1 NHẬT KHÓA ----------
 // canChiMap: { tuoi, toa, ngay, thang, nam, gio } → Can Chi (chuỗi). toa có thể bỏ trống (không xét Tọa).
 // ctx (khuyến nghị, [v3.6]): nguCanhTuLoiGiai(lời giải 6 trụ) → mỗi trụ một quẻ, thân duyên theo họ đã phân bổ.
@@ -271,7 +311,7 @@ function phanTichGiaoNhatKhoa(canChiMap, ctx) {
     // Hợp thập CHỈ do cặp 3–7 của ngũ hành tạo ra → cảnh báo
     cachCuc.hopThapChi37 = cachCuc.hopThap && capNgay.filter(x => hopThapNH(x.r) || hopThapQV(x.r)).every(x => x.r.canhBao37 && !hopThapQV(x.r));
 
-    return { coToa, thuanThanh: thuan, toNhatKhoa, nhanDia, ngayDia, ngayNhan, soGiaoDia: giaoDia.length, soGiaoNhan: giaoNhan.length, tuongDong, tuongDongHaiTo, loaiChungHaiTo, luuNienGiaoToa, tamTaiGiao, cachCuc, phamKy, canhBao37, cucAm, quanHe };
+    return { coToa, thuanThanh: thuan, toNhatKhoa, nhanDia, ngayDia, ngayNhan, soGiaoDia: giaoDia.length, soGiaoNhan: giaoNhan.length, tuongDong, tuongDongHaiTo, loaiChungHaiTo, luuNienGiaoToa, tamTaiGiao, cachCuc, phamKy, canhBao37, cucAm, quanHe, hanhVan: _hanhVanRieng(canChiMap, qc, rel) };
 }
 
 // ---------- BỘ "VIỆC CẦN XEM" (theo tài liệu tổng hợp, Phần 4) ----------
@@ -322,7 +362,7 @@ function kiemTraVaiTroViec(loai, ketQua, coAD) {
 //   cheDoGiao: 'theo-viec' | 'tat' | 'vua' | 'chat'
 // Hạng chung (khi không chọn Việc): cùng thang với hạng theo việc dài hạn.
 function hangChung(giaoInfo, coAD) {
-    if (giaoInfo.toNhatKhoa === 3 && !giaoInfo.phamKy.length && !(coAD && coAD.sauTru) && giaoInfo.tamTaiGiao.vua) return 'A';
+    if (giaoInfo.toNhatKhoa === 3 && !giaoInfo.phamKy.length && !(coAD && coAD.sauTru) && giaoInfo.tamTaiGiao.vua) return !_xetHanh(giaoInfo) || giaoInfo.hanhVan.hanhDat ? 'A' : 'B';   // [v3.8] hành phải đạt mới lên A
     if (giaoInfo.toNhatKhoa >= 2) return 'B';
     return 'C';
 }
@@ -333,7 +373,7 @@ function lyDoChuaHangA(giaoInfo, coAD) {
     if (giaoInfo.phamKy.length) r.push('có cặp phạm kỵ');
     if (coAD && coAD.sauTru) r.push(coAD.sauTru + ' 6 trụ');
     if (!giaoInfo.tamTaiGiao.vua) r.push('chưa đủ Tam Tài giao');
-    return r;
+    return r.concat(lyDoHanhChuaHop(giaoInfo));
 }
 
 // Kiểm tra "mức chuẩn sách" cho một giờ. Trả về danh sách lý do KHÔNG đạt (rỗng = đạt).
@@ -388,7 +428,9 @@ function danhGiaViecChoGio(preset, giaoInfo, ketQua, coAD, cheDoGiao) {
         // [v3.6] Việc không đòi Tam Tài giao (Hội chợ…) vẫn lên được hạng A: đủ 3 trụ giao Ngày, không phạm kỵ,
         // đúng cách cục của việc (đã kiểm ở trên). Bản cũ đòi che ≠ 'tắt' nên việc này không bao giờ có hạng A.
         const hangA = giaoInfo.toNhatKhoa === 3 && !giaoInfo.phamKy.length && (preset.ngan || !coAD.sauTru) && (!preset.giao || giaoInfo.tamTaiGiao[che]);
-        res.hang = hangA ? 'A' : (giaoInfo.toNhatKhoa >= 2 ? 'B' : 'C');
+        // [v3.8] Đủ các điều kiện cũ nhưng hành chưa đạt thì xuống B. Việc không đòi giao (Hội chợ) được miễn.
+        res.chanHanh = hangA && preset.giao && _xetHanh(giaoInfo) && !giaoInfo.hanhVan.hanhDat;
+        res.hang = hangA ? (res.chanHanh ? 'B' : 'A') : (giaoInfo.toNhatKhoa >= 2 ? 'B' : 'C');
     }
     return res;
 }
